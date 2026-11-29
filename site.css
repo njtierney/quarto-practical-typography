@@ -1,0 +1,24 @@
+/* Styles for this website only. The theme itself is in _extensions/. */
+
+/* Quarto splits the footer into three equal columns, which squeezes the
+   credit to Butterick onto three short lines. Give it more room. */
+@media (min-width: 576px) {
+  .nav-footer-left {
+    flex: 3 1 0px;
+  }
+}
+
+/* The PDFs and slides shown inside the site's pages. */
+.format-frame {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--bs-border-color);
+}
+
+.format-frame.pdf {
+  height: 85vh;
+}
+
+.format-frame.slides {
+  aspect-ratio: 3 / 2;
+}

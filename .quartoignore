@@ -1,7 +1,11 @@
 # The website that shows off the theme. `quarto use template` copies
 # everything else in the repo, so these stay out of people's new documents.
 _quarto.yml
+site.css
 index.qmd
 example.qmd
 example-slides.qmd
+typst.qmd
+latex.qmd
+slides.qmd
 _site

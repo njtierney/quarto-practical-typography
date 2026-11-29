@@ -11,10 +11,15 @@ The book is free to read, and he asks readers to [pay for it](https://practicalt
 
 ## What's here
 
-This site is set in the theme, so the navigation, the search and the switch between light and dark modes are part of the example too. Beyond that, there are two pages to look at:
+This site is set in the theme, so the navigation, the search and the switch between light and dark modes are part of the example too.
 
-- [The rules](example.qmd) goes through the theme one rule at a time, and links each one to the page of the book it comes from. The same document is also rendered as a [Typst PDF](example-typst.pdf) and a [LaTeX PDF](example-latex.pdf), so you can compare.
-- [The slides](example-slides.qmd) are a short deck for a darkened room.
+The main example goes through the theme one rule at a time, and links each one to the page of the book it comes from. It's one document, rendered three ways, so you can compare them:
+
+- [HTML](example.qmd), for the web
+- [Typst PDF](typst.qmd), set by Typst
+- [LaTeX PDF](latex.qmd), set by LuaLaTeX
+
+And there's a short deck of [slides](slides.qmd) for a darkened room.
 
 ## Install
 

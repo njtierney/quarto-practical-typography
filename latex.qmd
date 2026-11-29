@@ -1,0 +1,26 @@
+---
+title: "LaTeX PDF"
+subtitle: "The rules, set by LaTeX"
+---
+
+This is the same document as [the HTML page](example.qmd), rendered to PDF with LuaLaTeX. You can read it below, or [open the PDF](example-latex.pdf) on its own.
+
+The format is:
+
+```yaml
+format: practical-typography-pdf
+```
+
+It needs the `xcharter` and `plex-otf` packages from CTAN. With TinyTeX:
+
+```bash
+tlmgr install xcharter plex-otf
+```
+
+It follows the same rules as the [Typst PDF](typst.qmd), so the two should look nearly the same.
+
+::: {.column-page}
+```{=html}
+<iframe class="format-frame pdf" src="example-latex.pdf#navpanes=0&view=FitH" title="The rules, as a LaTeX PDF"></iframe>
+```
+:::

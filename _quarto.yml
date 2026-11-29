@@ -4,6 +4,9 @@ project:
     - index.qmd
     - example.qmd
     - example-slides.qmd
+    - typst.qmd
+    - latex.qmd
+    - slides.qmd
 
 website:
   title: "Practical Typography for Quarto"
@@ -12,8 +15,12 @@ website:
       - href: index.qmd
         text: Home
       - href: example.qmd
-        text: The rules
-      - href: example-slides.qmd
+        text: HTML
+      - href: typst.qmd
+        text: Typst PDF
+      - href: latex.qmd
+        text: LaTeX PDF
+      - href: slides.qmd
         text: Slides
   page-footer:
     left: >-
@@ -25,10 +32,4 @@ website:
 
 format:
   practical-typography-html:
-    # Quarto splits the footer into three equal columns, which squeezes the
-    # credit to Butterick onto three short lines. Give it more room.
-    include-in-header:
-      text: |
-        <style>
-        @media (min-width: 576px) { .nav-footer-left { flex: 3 1 0px; } }
-        </style>
+    css: site.css

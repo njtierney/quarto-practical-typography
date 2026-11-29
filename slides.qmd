@@ -1,0 +1,20 @@
+---
+title: "Slides"
+subtitle: "A short deck for a darkened room"
+---
+
+The slides follow Butterick's advice for [presentations](https://practicaltypography.com/presentations.html) in a dark room. The background is black, the text is a thin, pale grey sans serif, and it's the same size on every slide.
+
+The format is:
+
+```yaml
+format: practical-typography-revealjs
+```
+
+Click the slides, then use the arrow keys to move through them. Or [open them full screen](example-slides.html).
+
+::: {.column-page}
+```{=html}
+<iframe class="format-frame slides" src="example-slides.html" title="The example slides"></iframe>
+```
+:::

@@ -1,0 +1,22 @@
+---
+title: "Typst PDF"
+subtitle: "The rules, set by Typst"
+---
+
+This is the same document as [the HTML page](example.qmd), rendered to PDF with Typst. You can read it below, or [open the PDF](example-typst.pdf) on its own.
+
+The format is:
+
+```yaml
+format: practical-typography-typst
+```
+
+Typst comes with Quarto, and the fonts come with the theme, so there's nothing else to install.
+
+On paper, the theme uses a first-line indent instead of space between paragraphs, and wider margins to keep the line length in range. Compare it with the [LaTeX PDF](latex.qmd), which follows the same rules.
+
+::: {.column-page}
+```{=html}
+<iframe class="format-frame pdf" src="example-typst.pdf#navpanes=0&view=FitH" title="The rules, as a Typst PDF"></iframe>
+```
+:::

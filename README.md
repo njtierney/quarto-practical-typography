@@ -81,7 +81,9 @@ quarto preview
 
 Run `quarto render` first. It builds both PDFs, so it needs the LaTeX packages above. On its own, `quarto preview` only builds the HTML pages, and the links to the PDFs break.
 
-[`example.qmd`](example.qmd) walks through each rule, with the source link under every section. It measures the line length as you resize the window, and links to the same page set with Typst and with LaTeX. [`example-slides.qmd`](example-slides.qmd) does the same for slides, and [`index.qmd`](index.qmd) is the home page.
+[`example.qmd`](example.qmd) walks through each rule, with the source link under every section, and measures the line length as you resize the window. It renders to HTML and to both PDFs. [`example-slides.qmd`](example-slides.qmd) does the same for slides.
+
+The site has a page for each format. [`typst.qmd`](typst.qmd), [`latex.qmd`](latex.qmd) and [`slides.qmd`](slides.qmd) show the PDFs and the slides inside the site, so you can look at them without leaving it. [`index.qmd`](index.qmd) is the home page, and [`site.css`](site.css) holds the few styles that belong to the site rather than the theme.
 
 ## What the theme can't do
 
