@@ -9,3 +9,6 @@ typst.qmd
 latex.qmd
 slides.qmd
 _site
+
+# RStudio and Positron project file for working on this repo.
+quarto-practical-typography.Rproj
