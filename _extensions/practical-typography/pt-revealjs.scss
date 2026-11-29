@@ -1,0 +1,126 @@
+/*-- scss:defaults --*/
+
+// Slides follow Practical Typography's advice for presentations viewed in a
+// darkened room: a pure black background, a thin sans serif, and grey text
+// started at 50% and brightened only until it is legible.
+// https://practicaltypography.com/presentations.html
+$body-bg: #000000;
+$body-color: #b4b4b4;
+$text-muted: #8c8c8c;
+$link-color: #9cc3e6;
+$selection-bg: #3a3a3a;
+$selection-color: #ffffff;
+$border-color: #444444;
+
+// One sans serif for the slides, a monospace only for code.
+// https://practicaltypography.com/mixing-fonts.html
+// https://practicaltypography.com/monospaced-fonts.html
+$font-family-sans-serif: "IBM Plex Sans Web", "IBM Plex Sans", system-ui, sans-serif;
+$font-family-monospace: "IBM Plex Mono Web", "IBM Plex Mono", ui-monospace, monospace;
+$font-weight-base: 300;
+
+// A point size that fits 12-15 lines on a slide, the same on every slide,
+// with roomy line spacing.
+// https://practicaltypography.com/presentations.html
+// Rule 3. https://practicaltypography.com/line-spacing.html
+$presentation-font-size-root: 32px;
+$presentation-line-height: 1.4;
+
+// Headlines neither huge nor centred.
+// https://practicaltypography.com/presentations.html
+// https://practicaltypography.com/headings.html
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-color: #d2d2d2;
+$presentation-heading-font-weight: 400;
+$presentation-heading-line-height: 1.2;
+$presentation-h1-font-size: 1.4em;
+$presentation-h2-font-size: 1.15em;
+$presentation-h3-font-size: 1.05em;
+$presentation-h4-font-size: 1em;
+$presentation-title-slide-text-align: left;
+$presentation-list-bullet-color: $text-muted;
+
+$code-block-bg: #111111;
+$code-block-border-color: #2a2a2a;
+$code-block-font-size: 0.75em;
+
+/*-- scss:rules --*/
+
+/*! Typography rules from Practical Typography by Matthew Butterick,
+    https://practicaltypography.com. This is an unofficial Quarto theme,
+    not endorsed by him. Please pay for the book:
+    https://practicaltypography.com/how-to-pay-for-this-book.html */
+
+// Kerning always on. Rule 16. https://practicaltypography.com/kerning.html
+.reveal {
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+.reveal strong,
+.reveal b {
+  font-weight: 600;
+}
+
+// Plex Sans has no real small caps, so none are faked. Rule 14.
+// https://practicaltypography.com/small-caps.html
+.reveal .smallcaps {
+  font-synthesis: none;
+}
+
+// Links: colour plus a light underline. Rule 9.
+// https://practicaltypography.com/underlining.html
+.reveal a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba($link-color, 0.4);
+}
+
+// Bullets are optional on slides; when used, hollow and a little smaller.
+// https://practicaltypography.com/bulleted-and-numbered-lists.html
+.reveal ul {
+  list-style-type: circle;
+}
+
+.reveal ul > li::marker {
+  font-size: 0.8em;
+}
+
+// Block quotations: indented, a little smaller, no decoration.
+// https://practicaltypography.com/block-quotations.html
+.reveal blockquote {
+  width: auto;
+  max-width: none;
+  margin: 0.8em 2.5em;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-size: 0.92em;
+  font-style: normal;
+}
+
+// Tables: borders off except thin rules above, under the header and below,
+// and set flush left rather than centred.
+// https://practicaltypography.com/tables.html
+// Rule 11. https://practicaltypography.com/centered-text.html
+.reveal table {
+  margin-left: 0;
+  margin-bottom: 0.6em;
+  font-variant-numeric: tabular-nums lining-nums;
+  border-top: 1px solid $border-color;
+  border-bottom: 1px solid $border-color;
+}
+
+.reveal table th,
+.reveal table td {
+  border: none;
+  padding: 0.25em 0.75em;
+}
+
+.reveal table thead th {
+  border-bottom: 1px solid $border-color;
+  font-weight: 600;
+}

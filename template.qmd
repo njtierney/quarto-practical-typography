@@ -1,0 +1,15 @@
+---
+title: "Untitled"
+author: "Your name"
+format:
+  practical-typography-html: default
+  practical-typography-typst: default
+---
+
+## Introduction
+
+Write here. The typography rules come from Matthew Butterick's [*Practical Typography*](https://practicaltypography.com), so the main thing left to you is the writing.
+
+A few of his rules are up to the writer rather than the theme: use bold or italic, not both; keep exclamation points rare; and write © rather than (c).
+
+To add a PDF made with LaTeX, or slides, add `practical-typography-pdf` or `practical-typography-revealjs` under `format`.

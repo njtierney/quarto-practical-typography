@@ -1,0 +1,45 @@
+---
+title: "Practical Typography for Quarto"
+subtitle: "An unofficial theme for HTML, PDF and slides"
+---
+
+Every rule in this theme comes from Matthew Butterick's [*Practical Typography*](https://practicaltypography.com). I've only turned them into Quarto settings.
+
+It's unofficial. Butterick hasn't endorsed it, and any mistakes in applying his rules are mine. *Practical Typography* is © 2010–26 Matthew Butterick.
+
+The book is free to read, and he asks readers to [pay for it](https://practicaltypography.com/how-to-pay-for-this-book.html). If this theme is useful to you, the book was more useful first. Please pay for it.
+
+## What's here
+
+This site is set in the theme, so the navigation, the search and the switch between light and dark modes are part of the example too. Beyond that, there are two pages to look at:
+
+- [The rules](example.qmd) goes through the theme one rule at a time, and links each one to the page of the book it comes from. The same document is also rendered as a [Typst PDF](example-typst.pdf) and a [LaTeX PDF](example-latex.pdf), so you can compare.
+- [The slides](example-slides.qmd) are a short deck for a darkened room.
+
+## Install
+
+```bash
+quarto add njtierney/quarto-practical-typography
+```
+
+Then pick the formats you want:
+
+```yaml
+format:
+  practical-typography-html: default
+  practical-typography-typst: default
+  practical-typography-pdf: default
+  practical-typography-revealjs: default
+```
+
+Or start a new document from the template:
+
+```bash
+quarto use template njtierney/quarto-practical-typography
+```
+
+## Fonts
+
+Body text is set in [XCharter](https://ctan.org/pkg/xcharter). It's Matthew Carter's Charter, extended with real small caps and old-style figures by Andrey Panov and Michael Sharpe. Navigation and code use [IBM Plex](https://github.com/IBM/plex) Sans and Mono, designed by Mike Abbink, Paul van der Laan and Pieter van Rosmalen at Bold Monday.
+
+Butterick's first advice is to buy a professional font. He designs them: [Equity, Concourse and Triplicate](https://mbtype.com) are the fonts the book itself is set in. The free fonts here are a good second choice, not a replacement.

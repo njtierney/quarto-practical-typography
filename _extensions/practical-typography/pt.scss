@@ -1,0 +1,373 @@
+/*-- scss:defaults --*/
+
+// Rule numbers ("rule 4") refer to the summary of key rules in Matthew
+// Butterick's Practical Typography:
+// https://practicaltypography.com/summary-of-key-rules.html
+
+// Colour. Body text may be dark grey on screen; colour is for links only.
+// https://practicaltypography.com/color.html
+$pt-bg: #ffffff !default;
+$pt-text: #222222 !default;
+$pt-muted: #5c5c5c !default;
+$pt-rule: #b8b8b8 !default;
+$pt-link: #1c5a8c !default;
+$pt-code-bg: #f5f5f4 !default;
+
+$body-bg: $pt-bg !default;
+$body-color: $pt-text !default;
+$link-color: $pt-link !default;
+$text-muted: $pt-muted !default;
+$border-color: $pt-rule !default;
+$table-border-color: $pt-rule !default;
+
+// Fonts: one serif for text and headings, a sans for navigation and
+// captions, a monospace for code only. Rule 6 and
+// https://practicaltypography.com/mixing-fonts.html
+// https://practicaltypography.com/monospaced-fonts.html
+$pt-serif: "XCharter Web", "XCharter", "Charter", "Bitstream Charter", serif;
+$pt-sans: "IBM Plex Sans Web", "IBM Plex Sans", system-ui, sans-serif;
+$pt-mono: "IBM Plex Mono Web", "IBM Plex Mono", ui-monospace, monospace;
+
+$font-family-base: $pt-serif;
+$font-family-sans-serif: $pt-sans;
+$font-family-monospace: $pt-mono;
+$headings-font-family: $pt-serif;
+
+// Point size: 15-25 px on screen, scaled with the window width.
+// Rule 2. https://practicaltypography.com/point-size.html
+// https://practicaltypography.com/responsive-web-design.html
+$font-size-root: clamp(16px, calc(12.5px + 0.75vw), 21px);
+
+// Line spacing: 120-145% of the point size.
+// Rule 3. https://practicaltypography.com/line-spacing.html
+$line-height-base: 1.4;
+$headings-line-height: 1.2;
+
+// Line length: 45-90 characters, set by the width of the text column.
+// Rule 4. https://practicaltypography.com/line-length.html
+// Quarto does px arithmetic on this width, so it has to stay in px.
+$grid-body-width: 680px;
+
+// Space between paragraphs: 4-10 pt, and no first-line indent with it.
+// Rule 17. https://practicaltypography.com/space-between-paragraphs.html
+$paragraph-margin-bottom: 0.5em;
+
+// Headings: the smallest size steps that work, bold, more space above than
+// below. https://practicaltypography.com/headings.html
+$headings-font-weight: 700;
+$headings-margin-bottom: 0.4em;
+$h1-font-size: 1.4rem;
+$h2-font-size: 1.15rem;
+$h3-font-size: 1.05rem;
+$h4-font-size: 1rem;
+$h5-font-size: 1rem;
+$h6-font-size: 1rem;
+
+// Underlining only for links. Rule 9.
+// https://practicaltypography.com/underlining.html
+$link-decoration: underline;
+
+// Navigation and other furniture: no large blocks of colour, no crammed nav.
+// https://practicaltypography.com/websites.html
+$navbar-bg: $pt-bg;
+$navbar-fg: $pt-text;
+$navbar-hl: $pt-link;
+$footer-bg: $pt-bg;
+$footer-fg: $pt-muted;
+$sidebar-bg: $pt-bg;
+$sidebar-fg: $pt-text;
+$toc-color: $pt-text;
+$toc-font-size: 0.8rem;
+$sidebar-font-size: 0.85rem;
+$callout-border-width: 2px;
+
+// Code: monospace, in the text colour, since colour is kept for links.
+// https://practicaltypography.com/monospaced-fonts.html
+$code-color: $pt-text;
+$code-bg: transparent;
+$code-block-bg: $pt-code-bg;
+$code-font-size: 0.85em;
+
+/*-- scss:rules --*/
+
+/*! Typography rules from Practical Typography by Matthew Butterick,
+    https://practicaltypography.com. This is an unofficial Quarto theme,
+    not endorsed by him. Please pay for the book:
+    https://practicaltypography.com/how-to-pay-for-this-book.html */
+
+// Kerning always on, with the font's standard ligatures. Rule 16.
+// https://practicaltypography.com/kerning.html
+// https://practicaltypography.com/ligatures.html
+body {
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+}
+
+// Left-aligned text with hyphenation, which evens out the ragged edge.
+// Rule 18. https://practicaltypography.com/hyphenation.html
+p,
+li,
+dd,
+blockquote {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+// Lists, code and figures keep the same rhythm as paragraphs.
+// Rule 17. https://practicaltypography.com/space-between-paragraphs.html
+ul,
+ol,
+dl {
+  margin-bottom: $paragraph-margin-bottom;
+}
+
+// Headings: space above larger than space below, no hyphenation, no
+// underline or rule beneath, and kept with the text that follows.
+// https://practicaltypography.com/headings.html
+// https://practicaltypography.com/space-above-and-below.html
+// https://practicaltypography.com/keep-with-next-paragraph.html
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  text-wrap: balance;
+  break-after: avoid;
+  margin-bottom: $headings-margin-bottom;
+}
+
+h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-top: 1.8em;
+}
+
+h3 {
+  margin-top: 1.6em;
+}
+
+h4,
+h5,
+h6 {
+  margin-top: 1.4em;
+}
+
+// Rules go above headings, never below them.
+// https://practicaltypography.com/rules-and-borders.html
+h2.anchored {
+  border-bottom: none;
+}
+
+// Links: colour plus a light, thin underline, so they don't rely on colour
+// alone. Rule 9. https://practicaltypography.com/underlining.html
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba($pt-link, 0.4);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+// Bold and italic: use the font's real styles, never fake ones.
+// Rule 8. https://practicaltypography.com/bold-or-italic.html
+// Small caps only if they are real (XCharter has them), with letterspacing.
+// Rules 14 and 15. https://practicaltypography.com/small-caps.html
+strong,
+b {
+  font-weight: 700;
+}
+
+.smallcaps {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+  font-synthesis: none;
+}
+
+// All caps get 5-12% letterspacing. Rules 10 and 15.
+// https://practicaltypography.com/all-caps.html
+// https://practicaltypography.com/letterspacing.html
+.quarto-title-meta-heading,
+.quarto-title-meta-contents .quarto-title-meta-heading,
+.sidebar-section,
+.listing-categories .listing-category {
+  letter-spacing: 0.08em;
+}
+
+// Block quotations: indented 2-5 em on the web, a little smaller and tighter,
+// with no quotation marks or decoration.
+// https://practicaltypography.com/block-quotations.html
+blockquote,
+.blockquote {
+  margin: 1em 2.5em;
+  padding: 0;
+  border: none;
+  color: inherit;
+  font-size: 0.92em;
+  line-height: 1.35;
+}
+
+@media (max-width: 575.98px) {
+  blockquote,
+  .blockquote {
+    margin-left: 1.5em;
+    margin-right: 0;
+  }
+}
+
+// Lists: hollow bullets, a little smaller than the text.
+// https://practicaltypography.com/bulleted-and-numbered-lists.html
+ul,
+ol {
+  padding-left: 1.4em;
+}
+
+ul {
+  list-style-type: circle;
+}
+
+ul > li::marker {
+  font-size: 0.8em;
+  color: $pt-muted;
+}
+
+// Tables: start with all borders off, add back only rules that help, and
+// give the cells room. Figures line up in columns.
+// https://practicaltypography.com/tables.html
+// https://practicaltypography.com/rules-and-borders.html
+table,
+.table {
+  font-variant-numeric: tabular-nums lining-nums;
+  border-top: 1px solid $pt-rule;
+  border-bottom: 1px solid $pt-rule;
+}
+
+.table > :not(caption) > * > * {
+  padding: 0.3em 0.75em;
+  border-bottom-width: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.table > thead,
+table > thead {
+  border-top: none;
+  border-bottom: 1px solid $pt-rule;
+}
+
+.table > :not(:first-child) {
+  border-top: none;
+}
+
+// Horizontal rules: thin, solid, used sparingly.
+// https://practicaltypography.com/rules-and-borders.html
+hr {
+  border: 0;
+  border-top: 1px solid $pt-rule;
+  opacity: 1;
+  margin: 1.5em 0;
+}
+
+// Code: monospace only for code, no ligatures in it.
+// https://practicaltypography.com/monospaced-fonts.html
+code,
+pre {
+  font-variant-ligatures: none;
+}
+
+p code:not(.sourceCode),
+li code:not(.sourceCode),
+td code:not(.sourceCode) {
+  padding: 0;
+}
+
+div.sourceCode {
+  border: none;
+}
+
+// Navigation, captions and other furniture use the second font, smaller,
+// and the navbar is set off by a rule rather than a block of colour.
+// https://practicaltypography.com/mixing-fonts.html
+// https://practicaltypography.com/websites.html
+.navbar,
+.sidebar,
+#TOC,
+#quarto-margin-sidebar,
+.nav-footer,
+.quarto-title-meta,
+figcaption,
+.figure-caption,
+.table caption,
+caption,
+.callout-title-container,
+.quarto-listing,
+.code-copy-button,
+.cell-output-stderr {
+  font-family: $pt-sans;
+}
+
+figcaption,
+.figure-caption,
+caption {
+  color: $pt-muted;
+  font-size: 0.85em;
+}
+
+.navbar {
+  border-bottom: 1px solid $pt-rule;
+  box-shadow: none;
+}
+
+.navbar .nav-link {
+  padding-left: 0.75em;
+  padding-right: 0.75em;
+}
+
+.nav-footer {
+  border-top: 1px solid $pt-rule;
+}
+
+// Captions are set flush left, like the text. Rule 11.
+// https://practicaltypography.com/centered-text.html
+figure.quarto-float-tbl figcaption.quarto-float-caption-top,
+figure.quarto-float-tbl figcaption.quarto-float-caption-bottom,
+figure figcaption {
+  text-align: left;
+}
+
+// Callouts keep a thin coloured edge but lose the filled header and the box.
+// https://practicaltypography.com/websites.html
+// https://practicaltypography.com/rules-and-borders.html
+div.callout.callout-style-default,
+div.callout.callout-style-simple {
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 0;
+}
+
+div.callout.callout-style-default > div.callout-header {
+  background-color: transparent;
+}
+
+// Print: body text is always black.
+// https://practicaltypography.com/color.html
+@media print {
+  body {
+    color: #000;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}

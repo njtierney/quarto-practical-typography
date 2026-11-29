@@ -1,0 +1,203 @@
+---
+title: "Practical Typography for Quarto"
+subtitle: "Every rule the theme applies, and where it comes from"
+author: "Nick Tierney"
+date: 2026-11-25
+format:
+  practical-typography-html:
+    toc: true
+  practical-typography-typst:
+    output-file: example-typst.pdf
+  practical-typography-pdf:
+    output-file: example-latex.pdf
+---
+
+This theme applies the typography rules in [*Practical Typography*](https://practicaltypography.com) by Matthew Butterick. The rules are his; the theme is an unofficial attempt to apply them to Quarto, and he has not endorsed it. If the theme is useful to you, the book is more so: Butterick asks readers to [pay for it](https://practicaltypography.com/how-to-pay-for-this-book.html).
+
+Each section below shows one rule and ends with a link to the page of the book it comes from. Rule numbers refer to his [summary of key rules](https://practicaltypography.com/summary-of-key-rules.html).
+
+## Body text
+
+Butterick puts body text first, because most of a document is body text, and four choices decide how it looks: the point size, the line spacing, the line length and the font. On screen the theme sets text between 16 and 21 pixels, growing with the width of the window. Lines are spaced at 140% of the point size. The text column is sized to hold about 65 to 75 characters a line, comfortably inside his range of 45 to 90.
+
+The paragraphs in this section are long enough to measure. A line that is too long makes the eye work to find the start of the next one, and a line that is too short breaks the text into so many pieces that reading turns choppy. Rather than trusting a number set in a stylesheet, the code below counts the characters on every line that the browser actually draws, and reports the average. Resize the window and the count updates: the point size and the column width grow and shrink together, so the line length should barely move.
+
+Print and screen differ in the details but not in the rules. In a PDF, the theme uses an eleven point font, line spacing of about 130%, and side margins of an inch and three quarters, which brings a line to roughly seventy characters. Wider margins than the habitual one inch are not a waste of paper; they are what keeps the line length in range when the font is a sensible size.
+
+::: {.content-visible when-format="html"}
+```{ojs}
+//| echo: true
+function charsPerLine(element) {
+  const lines = [];
+  const range = document.createRange();
+  for (const p of element.querySelectorAll(":scope > p")) {
+    const walker = document.createTreeWalker(
+      p,
+      NodeFilter.SHOW_TEXT
+    );
+    let top = null;
+    let count = 0;
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      for (let i = 0; i < node.length; i++) {
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        const rect = range.getClientRects()[0];
+        if (!rect) continue;
+        if (top !== null && Math.abs(rect.top - top) > 3) {
+          lines.push(count);
+          count = 0;
+        }
+        top = rect.top;
+        count++;
+      }
+    }
+    // Skip each paragraph's last line, which is usually short.
+  }
+  const total = lines.reduce((a, b) => a + b, 0);
+  const mean = Math.round(total / lines.length);
+  return { lines: lines.length, mean };
+}
+
+measure = Generators.observe((notify) => {
+  const update = async () => {
+    await document.fonts.ready;
+    notify(charsPerLine(document.querySelector("#body-text")));
+  };
+  update();
+  window.addEventListener("resize", update);
+  return () => window.removeEventListener("resize", update);
+})
+```
+
+```{ojs}
+//| echo: false
+md`At this window width, the paragraphs in this section average **${measure.mean} characters per line** over ${measure.lines} full lines.`
+```
+:::
+
+Source: rules 1 to 4, [point size](https://practicaltypography.com/point-size.html), [line spacing](https://practicaltypography.com/line-spacing.html), [line length](https://practicaltypography.com/line-length.html), [body text](https://practicaltypography.com/body-text.html) and [responsive web design](https://practicaltypography.com/responsive-web-design.html).
+
+## Fonts
+
+Body text and headings are set in Matthew Carter's Charter, which Butterick recommends among free fonts, in the XCharter version that adds real small caps and old-style figures. Navigation, captions and the table of contents use IBM Plex Sans, and code uses IBM Plex Mono. That is three fonts, each with one job: a monospaced font is for code only, never for body text.
+
+Butterick's first advice is to buy a professional font, such as his own [Equity, Concourse and Triplicate](https://mbtype.com). The free fonts here are a good second choice, not a replacement.
+
+Source: rules 5 and 6, [font recommendations](https://practicaltypography.com/font-recommendations.html), [free fonts](https://practicaltypography.com/free-fonts.html), [Charter](https://practicaltypography.com/charter.html), [mixing fonts](https://practicaltypography.com/mixing-fonts.html) and [monospaced fonts](https://practicaltypography.com/monospaced-fonts.html).
+
+## Paragraphs
+
+Paragraphs are separated either by a first-line indent or by a little space, never by both. On screen, where code, lists and figures break up the text, the theme uses about seven points of space. In a PDF it uses a first-line indent instead, on every paragraph except the first one after a heading.
+
+This second paragraph shows the separation. In the PDF it starts with an indent and no extra space above it.
+
+Source: rule 17, [space between paragraphs](https://practicaltypography.com/space-between-paragraphs.html) and [first-line indents](https://practicaltypography.com/first-line-indents.html).
+
+## Headings
+
+Headings use the smallest increase in size that still works, are set in bold, and have more space above them than below, so they belong to the text that follows. They are never underlined, set in all caps or centred, and they are not hyphenated.
+
+### A third-level heading
+
+The third level is only slightly larger than the text. Butterick suggests no more than three levels of heading, and two is better.
+
+#### A fourth-level heading
+
+The fourth level is the same size as the text and relies on bold and space alone.
+
+Source: [headings](https://practicaltypography.com/headings.html), [hierarchical headings](https://practicaltypography.com/hierarchical-headings.html), [space above and below](https://practicaltypography.com/space-above-and-below.html) and [keep with next paragraph](https://practicaltypography.com/keep-with-next-paragraph.html).
+
+## Emphasis
+
+Use *italic* or **bold** for emphasis, sparingly, and never both at once. Underlining is for links only. Small caps, as in [quarto and pandoc]{.smallcaps}, appear only because XCharter has real ones; they get a little extra letterspacing, as all caps do.
+
+Source: rules 8, 9, 10, 14 and 15, [bold or italic](https://practicaltypography.com/bold-or-italic.html), [underlining](https://practicaltypography.com/underlining.html), [all caps](https://practicaltypography.com/all-caps.html), [small caps](https://practicaltypography.com/small-caps.html) and [letterspacing](https://practicaltypography.com/letterspacing.html).
+
+## Punctuation
+
+Quarto's markdown already does most of this work. Straight quotes typed as "this" and 'this' come out curly, and so does the apostrophe in "it's". Two hyphens make an en dash, as in 1990--2026, and three make an em dash---like this. Three full stops make a real ellipsis... And extra spaces between sentences collapse to one.
+
+Two cases need a hand. Foot and inch marks should stay straight, so escape them with a backslash: 6\'2\" tall. And a paragraph or section mark should be followed by a nonbreaking space, which markdown writes as a backslash and a space: see §\ 12.
+
+Source: rules 7, 12, 19, 23, 24, 25 and 26, [straight and curly quotes](https://practicaltypography.com/straight-and-curly-quotes.html), [one space between sentences](https://practicaltypography.com/one-space-between-sentences.html), [hyphens and dashes](https://practicaltypography.com/hyphens-and-dashes.html), [nonbreaking spaces](https://practicaltypography.com/nonbreaking-spaces.html), [ellipses](https://practicaltypography.com/ellipses.html), [apostrophes](https://practicaltypography.com/apostrophes.html) and [foot and inch marks](https://practicaltypography.com/foot-and-inch-marks.html).
+
+## Links
+
+Colour is kept for links, which is what readers expect a link to look like. The theme adds a thin, faint underline so that a link doesn't depend on colour alone, and in print links turn black like the rest of the text. Here is a link to [the book's table of contents](https://practicaltypography.com).
+
+Source: rule 9, [underlining](https://practicaltypography.com/underlining.html), [colour](https://practicaltypography.com/color.html) and [web and email addresses](https://practicaltypography.com/web-and-email-addresses.html).
+
+## Lists
+
+Lists are made by the software, never typed by hand, and the theme marks them with hollow bullets that are a little smaller than the text:
+
+- point size, line spacing and line length come first
+- the font comes next
+- everything else follows from those four
+    - including nested lists
+
+Numbered lists work the same way:
+
+1. Set the body text.
+2. Set the headings.
+3. Check the line length.
+
+Source: [bulleted and numbered lists](https://practicaltypography.com/bulleted-and-numbered-lists.html).
+
+## Block quotations
+
+A block quotation is indented on both sides, set slightly smaller and tighter than the text, and needs no quotation marks:
+
+> Vigorous writing is concise. A sentence should contain no unnecessary words, a paragraph no unnecessary sentences, for the same reason that a drawing should have no unnecessary lines and a machine no unnecessary parts.
+>
+> William Strunk Jr., *The Elements of Style*, 1918
+
+Source: [block quotations](https://practicaltypography.com/block-quotations.html).
+
+## Tables
+
+Tables start with every border off, and only the rules that help are added back: one above, one under the header and one below. Cells get some padding, and figures line up in columns.
+
+| Format    | Point size | Line spacing | Characters per line |
+|:----------|-----------:|-------------:|--------------------:|
+| HTML      |   16--21 px |         140% |              65--75 |
+| Typst PDF |      11 pt |         ~130% |              65--75 |
+| LaTeX PDF |      11 pt |         ~130% |              65--75 |
+
+: The targets the theme sets in each format. {#tbl-targets}
+
+Source: [tables](https://practicaltypography.com/tables.html) and [rules and borders](https://practicaltypography.com/rules-and-borders.html).
+
+## Rules
+
+A rule between sections is thin, solid, and used sparingly. More space usually does the job better.
+
+---
+
+Source: [rules and borders](https://practicaltypography.com/rules-and-borders.html).
+
+## Code
+
+Code is the one place for a monospaced font, as in `mean(x)`, and for blocks of it:
+
+```r
+heights <- c(152, 168, 181)
+mean(heights)
+```
+
+Source: rule 6 and [monospaced fonts](https://practicaltypography.com/monospaced-fonts.html).
+
+## Callouts
+
+::: {.callout-note}
+Quarto's callouts keep a thin coloured edge, but lose the filled header, since Butterick warns against large blocks of colour on web pages.
+:::
+
+Source: [websites](https://practicaltypography.com/websites.html).
+
+## What the theme can't do
+
+Some rules are up to the writer, not the stylesheet. The theme can't stop you using bold and italic together, putting more than one exclamation point in a long document, using an ampersand where "and" would do, or writing (c) instead of ©. Those are rules 8, 20, 21 and 22, and they are worth reading in full.
+
+Source: [summary of key rules](https://practicaltypography.com/summary-of-key-rules.html).

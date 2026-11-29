@@ -1,0 +1,38 @@
+---
+title: "Practical Typography for slides"
+subtitle: "A dark-room deck"
+author: "Nick Tierney"
+format: practical-typography-revealjs
+---
+
+## Set for a darkened room
+
+Butterick's advice for presentations assumes the room lights are off and the screen is the only light. So the background is pure black, the text is a thin sans serif, and the grey is only as bright as it needs to be.
+
+Source: [presentations](https://practicaltypography.com/presentations.html).
+
+## One point size on every slide
+
+The text on every slide is the same size, small enough to fit twelve to fifteen lines, even when a slide holds a single line. Headlines are a little larger than the text, not huge, and never centred.
+
+- bullets are optional on slides
+- when they appear, they are hollow
+- and a little smaller than the text
+
+## Tables and code
+
+| Setting       | Value  |
+|:--------------|-------:|
+| Point size    | 32 px  |
+| Line spacing  | 140%   |
+| Lines a slide | ~14    |
+
+```r
+mean(c(152, 168, 181))
+```
+
+## A quotation
+
+> Vigorous writing is concise. A sentence should contain no unnecessary words, a paragraph no unnecessary sentences.
+>
+> William Strunk Jr., *The Elements of Style*, 1918

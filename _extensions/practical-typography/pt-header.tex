@@ -1,0 +1,88 @@
+% LaTeX header for the practical-typography Quarto format (unofficial).
+% Typography rules from Practical Typography by Matthew Butterick:
+% https://practicaltypography.com
+% Rule numbers ("rule 4") refer to his summary of key rules:
+% https://practicaltypography.com/summary-of-key-rules.html
+%
+% Most settings come from format options in _extension.yml. This file holds
+% only what those options can't set. Quarto's default class is KOMA-Script
+% scrartcl, so headings use KOMA's own commands rather than titlesec.
+
+\usepackage{etoolbox}
+
+% First-line indent of 1.5 em, ragged right with hyphenation.
+% Rules 17 and 18. https://practicaltypography.com/first-line-indents.html
+% https://practicaltypography.com/hyphenation.html
+\usepackage{ragged2e}
+\setlength{\parindent}{1.5em}
+\setlength{\RaggedRightParindent}{1.5em}
+\AtBeginDocument{\RaggedRight}
+
+% LaTeX leaves the indent off the paragraph after a heading. paragraphs.lua
+% leaves it off the first paragraph of the document too.
+
+% One space between sentences, not LaTeX's wider one. Rule 12.
+% https://practicaltypography.com/one-space-between-sentences.html
+\frenchspacing
+
+% Headings: serif bold, the smallest size steps, more space above than below,
+% not hyphenated. A negative beforeskip also drops the indent of the
+% paragraph that follows.
+% https://practicaltypography.com/headings.html
+% https://practicaltypography.com/space-above-and-below.html
+\setkomafont{disposition}{\normalfont\bfseries\hyphenpenalty=10000\relax}
+\setkomafont{section}{\fontsize{12.5pt}{15pt}\selectfont}
+\setkomafont{subsection}{\fontsize{12pt}{14.5pt}\selectfont}
+\setkomafont{subsubsection}{\fontsize{11.5pt}{14pt}\selectfont}
+\setkomafont{paragraph}{\normalsize}
+\RedeclareSectionCommands[
+  beforeskip=-1.8em plus -0.3em minus -0.1em,
+  afterskip=0.6em
+]{section,subsection,subsubsection}
+\RedeclareSectionCommand[
+  beforeskip=-1.4em plus -0.2em minus -0.1em,
+  afterskip=0.6em
+]{paragraph}
+
+% The title block is set flush left, not centred. Rule 11.
+% https://practicaltypography.com/centered-text.html
+\makeatletter
+\patchcmd{\@maketitle}{\begin{center}}{\begin{flushleft}}{}{}
+\patchcmd{\@maketitle}{\end{center}}{\end{flushleft}}{}{}
+\patchcmd{\@maketitle}{\huge \@title}{\@title}{}{}
+\patchcmd{\@maketitle}{\begin{tabular}[t]{c}}{\begin{tabular}[t]{@{}l}}{}{}
+\makeatother
+\setkomafont{title}{\normalfont\bfseries\fontsize{15.5pt}{18pt}\selectfont}
+\setkomafont{subtitle}{\normalfont\fontsize{12pt}{15pt}\selectfont}
+\setkomafont{author}{\normalsize}
+\setkomafont{date}{\normalsize}
+
+% Small caps only when real (XCharter has them), with 6% letterspacing.
+% Rules 14 and 15. https://practicaltypography.com/small-caps.html
+% https://practicaltypography.com/letterspacing.html
+\makeatletter
+\NewCommandCopy\pt@textsc\textsc
+\RenewDocumentCommand\textsc{m}{\pt@textsc{\addfontfeatures{LetterSpace=6}#1}}
+\makeatother
+
+% Block quotations: indented half an inch on each side, a little smaller,
+% with no quotation marks.
+% https://practicaltypography.com/block-quotations.html
+\renewenvironment{quote}{%
+  \list{}{\setlength{\leftmargin}{0.5in}\setlength{\rightmargin}{0.5in}}%
+  \item\relax\small
+}{\endlist}
+
+% Lists: hollow bullets (XCharter has the glyph).
+% https://practicaltypography.com/bulleted-and-numbered-lists.html
+\renewcommand{\labelitemi}{◦}
+\renewcommand{\labelitemii}{◦}
+
+% Tables: Pandoc already writes booktabs rules (top, under the header,
+% bottom) and no vertical lines; figures line up in columns.
+% https://practicaltypography.com/tables.html
+\AtBeginEnvironment{longtable}{\addfontfeatures{Numbers={Lining,Monospaced}}}
+
+% Captions set flush left. Rule 11.
+\usepackage{caption}
+\captionsetup{singlelinecheck=false, justification=raggedright}

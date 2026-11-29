@@ -1,0 +1,12 @@
+_site/
+.DS_Store
+*.html
+*.pdf
+*_files/
+/*.typ
+/*.tex
+/*.log
+
+/.quarto/
+**/*.quarto_ipynb
+.Rproj.user

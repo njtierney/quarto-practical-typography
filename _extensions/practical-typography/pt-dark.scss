@@ -1,0 +1,13 @@
+/*-- scss:defaults --*/
+
+// Dark mode. Practical Typography has no dark-mode rules; these colours
+// follow its advice for dark rooms: start text at 50% grey and brighten it
+// until it is legible, rather than using pure white.
+// https://practicaltypography.com/presentations.html
+// https://practicaltypography.com/color.html
+$pt-bg: #111111 !default;
+$pt-text: #c8c8c8 !default;
+$pt-muted: #9a9a9a !default;
+$pt-rule: #474747 !default;
+$pt-link: #8db8e0 !default;
+$pt-code-bg: #1b1b1b !default;
